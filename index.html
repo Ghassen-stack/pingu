@@ -17,10 +17,10 @@
           rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="game.css">
-    <link rel="stylesheet" href="player.css">
-    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/animations.css">
 </head>
 
 <body>
@@ -153,6 +153,16 @@
         <strong id="level-name">Niveau 1 : La banquise</strong>
     </div>
 </div>
+
+
+                    <div class="hud-item level-indicator">
+                        <span class="hud-icon">🏔️</span>
+
+                        <div>
+                            <small>LEVEL</small>
+                            <strong id="level-name">1 - Frozen Forest</strong>
+                        </div>
+                    </div>
 
                     <button id="pause-button"
                             class="pause-button"
@@ -345,7 +355,7 @@
 
                 <div class="modal-content">
 
-                    <h2>ADVENTURE COMPLETED!</h2>
+                    <h2>LEVEL COMPLETED!</h2>
 
                     <div class="modal-illustration">🐧🏆</div>
 
@@ -355,7 +365,7 @@
 
                     <button id="next-level-button"
                             class="primary-button">
-                        PLAY AGAIN ↻
+                        NEXT LEVEL →
                     </button>
 
                 </div>
@@ -384,7 +394,7 @@
 
     <!-- JAVASCRIPT -->
 
-    <script type="module" src="main.js"></script>
+    <script type="module" src="js/main.js"></script>
 
 </body>
 </html>

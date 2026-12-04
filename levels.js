@@ -131,7 +131,7 @@ export const LEVELS = [
             type: "list",
             title: "Le choix du gardien",
             question: "Sélectionne le bon élément pour structurer une page HTML.",
-            options: ["<p>", "<div>", "<html>"],
+            options: ["<escape><p></escape>", "<escape><div></escape>", "<escape><html></escape>"],
             answer: "<html>"
         },
 

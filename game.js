@@ -199,14 +199,12 @@ this.platforms = [];
         );
 
         // Plateformes du niveau
-        const tags = ["p", "button", "ul", "form", "p"];
-        level.platforms.forEach((platform, index) => {
+        level.platforms.forEach(platform => {
             this.createPlatform(
                 X(platform.x),
                 Y(platform.y),
                 X(platform.width),
-                18,
-                tags[index % tags.length]
+                18
             );
         });
 
@@ -357,19 +355,6 @@ if (playerElement && playerParent) {
             worldHeight
         );
 
-
-        // <button> : trampoline
-        const feet = this.player.y + this.player.height;
-        const onButton = this.player.isGrounded && this.platforms.some(p =>
-            p.element.tagName === "BUTTON" &&
-            Math.abs(feet - p.y) < 1 &&
-            this.player.x + this.player.width > p.x &&
-            this.player.x < p.x + p.width);
-        if (onButton) {
-            this.player.vy = -750;
-            this.player.isGrounded = false;
-            this.player.jumpCount = 1;
-        }
 
         // 4. Update invulnerability
         if (this.invulnerable) {
@@ -627,10 +612,9 @@ gameVictory() {
 
     resume() {
 
-        if (!this.isPaused) return;
+        if (!this.isRunning || this.isPaused) return;
 
         this.isPaused = false;
-        this.isRunning = true;
 
         this.lastTime = performance.now();
 
@@ -692,13 +676,10 @@ gameVictory() {
     // creat platform
     // =====================================
 
-    createPlatform(x, y, width, height, tag = "div") {
-        const platform = document.createElement(tag);
+    createPlatform(x, y, width, height) {
+        const platform = document.createElement("div");
 
-        platform.className = `platform platform-${tag}`;
-        platform.textContent = tag === "button" ? "⤒" : "";
-        platform.setAttribute("aria-hidden", "true");
-        if (tag === "button") platform.tabIndex = -1;
+        platform.className = "platform";
 
         platform.style.position = "absolute";
         platform.style.left = `${x}px`;
@@ -744,14 +725,6 @@ gameVictory() {
     // =====================================
 
     showMessage(icon, message) {
-
-        if (message === undefined) {
-            message = icon;
-            icon = "❄️";
-        }
-
-        clearTimeout(this.messageTimer);
-        this.messageTimer = setTimeout(() => document.getElementById("game-message").classList.add("hidden"), 2000);
 
         const messageBox =
             document.getElementById("game-message");

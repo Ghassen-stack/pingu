@@ -107,11 +107,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    document.getElementById("next-level-button").addEventListener("click", () => {
-        document.getElementById("victory-modal").classList.add("hidden");
-        restartGame();
-    });
-
     retryButton.addEventListener("click", () => {
 
         document.getElementById("gameover-modal")

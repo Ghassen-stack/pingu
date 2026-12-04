@@ -363,7 +363,3 @@
         font-size: 9px;
     }
 }
-
-/* Balises HTML utilisées comme plateformes */
-.platform:not(.platform-div) { margin:0; padding:0; border-width:0; box-sizing:border-box; overflow:hidden; white-space:nowrap; text-align:center; font:700 12px/18px monospace; color:#0b3a5b; }
-.platform-button { background:#ffd166; cursor:default; }
