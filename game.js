@@ -696,7 +696,8 @@ gameVictory() {
         const platform = document.createElement(tag);
 
         platform.className = `platform platform-${tag}`;
-        platform.textContent = tag === "button" ? "<button> ⤒" : `<${tag}>`;
+        platform.textContent = tag === "button" ? "⤒" : "";
+        platform.setAttribute("aria-hidden", "true");
         if (tag === "button") platform.tabIndex = -1;
 
         platform.style.position = "absolute";
