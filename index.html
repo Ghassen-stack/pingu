@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Pingu's HTML Adventure - Une aventure glacée construite en HTML, CSS et JavaScript.">
+
+    <title>Pingu's HTML Adventure</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="top-header">
+
+            <div class="logo">
+                <span class="logo-icon">🐧</span>
+
+                <div>
+                    <h1>PINGU'S</h1>
+                    <p>HTML ADVENTURE</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <span class="game-version">VERSION 1.0</span>
+                <span class="weather-icon">❄️</span>
+            </div>
+
+        </header>
+
+
+        <!-- ================= MAIN CONTENT ================= -->
+
+        <section class="main-content">
+
+            <!-- WELCOME SCREEN -->
+
+            <section id="welcome-screen" class="welcome-screen">
+
+                <div class="welcome-decoration decoration-one">❄</div>
+                <div class="welcome-decoration decoration-two">✦</div>
+                <div class="welcome-decoration decoration-three">❄</div>
+
+                <div class="welcome-content">
+
+                    <div class="pingu-avatar">🐧</div>
+
+                    <span class="welcome-label">
+                        AN EPIC FROZEN ADVENTURE
+                    </span>
+
+                    <h2>
+                        PINGU'S
+                        <span>ADVENTURE</span>
+                    </h2>
+
+                    <p class="welcome-description">
+                        Help Pingu explore the frozen world,
+                        collect fishes and solve mysterious puzzles!
+                    </p>
+
+                    <div class="welcome-buttons">
+
+                        <button id="start-button"
+                                class="primary-button">
+                            <span>▶</span>
+                            START ADVENTURE
+                        </button>
+
+                        <button id="instructions-button"
+                                class="secondary-button">
+                            HOW TO PLAY ?
+                        </button>
+
+                    </div>
+
+                    <div class="welcome-footer">
+                        <span>❄ HTML</span>
+                        <span>❄ CSS</span>
+                        <span>❄ JAVASCRIPT</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GAME SCREEN -->
+
+            <section id="game-screen" class="game-screen hidden">
+
+                <!-- GAME HUD -->
+
+                <div class="game-hud">
+
+                    <div class="hud-item">
+                        <span class="hud-icon">⭐</span>
+
+                        <div>
+                            <small>SCORE</small>
+                            <strong id="score">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="hud-item">
+                        <span class="hud-icon">🐟</span>
+
+                        <div>
+                            <small>FISHES</small>
+                            <strong id="fish-count">0 / 5</strong>
+                        </div>
+                    </div>
+
+                    <div class="hud-item">
+                        <span class="hud-icon">❤️</span>
+
+                        <div>
+                            <small>HEALTH</small>
+                            <strong id="lives">3</strong>
+                        </div>
+                    </div>
+
+                    <div class="hud-item">
+                        <span class="hud-icon">🔑</span>
+                        <div>
+                            <small>KEYS</small>
+                            <strong id="key-count">0</strong>
+                        </div>
+                    </div>
+                    <div class="hud-item">
+    <span class="hud-icon">❄️</span>
+    <div>
+        <small>LEVEL</small>
+        <strong id="level-name">Niveau 1 : La banquise</strong>
+    </div>
+</div>
+
+                    <button id="pause-button"
+                            class="pause-button"
+                            aria-label="Mettre le jeu en pause">
+                        ❚❚
+                    </button>
+
+                </div>
+
+
+                <!-- GAME WORLD -->
+
+                <div id="game-world" class="game-world">
+
+                    <div class="world-background">
+
+                        <div class="mountain mountain-back"></div>
+                        <div class="mountain mountain-front"></div>
+
+                        <div class="cloud cloud-one">☁</div>
+                        <div class="cloud cloud-two">☁</div>
+
+                        <div class="sun">☀️</div>
+
+                    </div>
+
+
+                    <!-- GAME OBJECTS WILL BE CREATED HERE -->
+
+                    <div id="game-objects" class="game-objects">
+
+                        <!-- Player, platforms, enemies and objects
+                             will be created with JavaScript. -->
+
+                    </div>
+
+
+                    <!-- GAME MESSAGE -->
+
+                    <div id="game-message" class="game-message hidden">
+                        <span id="message-icon">❄️</span>
+                        <p id="message-text">Good luck Pingu!</p>
+                    </div>
+
+                </div>
+
+
+                <!-- GAME CONTROLS -->
+
+                <div class="game-controls">
+
+                    <div class="movement-controls">
+
+                        <button id="left-button"
+                                class="control-button"
+                                aria-label="Gauche">
+                            ◀
+                        </button>
+
+                        <button id="right-button"
+                                class="control-button"
+                                aria-label="Droite">
+                            ▶
+                        </button>
+
+                    </div>
+
+                    <button id="jump-button"
+                            class="jump-button">
+                        <span>⬆</span>
+                        JUMP
+                    </button>
+
+                </div>
+
+
+                <!-- GAME FOOTER -->
+
+                <div class="game-footer">
+                    <span>🐧 Pingu needs your help!</span>
+                    <span>Use arrows or keyboard to play</span>
+                </div>
+
+            </section>
+
+
+            <!-- INSTRUCTIONS MODAL -->
+
+            <section id="instructions-modal"
+                     class="modal hidden">
+
+                <div class="modal-content">
+
+                    <button class="close-modal"
+                            data-close="instructions-modal">
+                        ✕
+                    </button>
+
+                    <h2>HOW TO PLAY?</h2>
+
+                    <div class="instruction-row">
+                        <span>⬅️ ➡️</span>
+                        <p>Move Pingu left and right.</p>
+                    </div>
+
+                    <div class="instruction-row">
+                        <span>⬆️</span>
+                        <p>Jump over obstacles and platforms.</p>
+                    </div>
+
+                    <div class="instruction-row">
+                        <span>🐟</span>
+                        <p>Collect fishes to increase your score.</p>
+                    </div>
+
+                    <div class="instruction-row">
+                        <span>🔑</span>
+                        <p>Find keys to unlock mysterious doors.</p>
+                    </div>
+
+                    <div class="instruction-row">
+                        <span>❤️</span>
+                        <p>Avoid enemies and dangerous traps.</p>
+                    </div>
+
+                    <button class="primary-button modal-ok"
+                            data-close="instructions-modal">
+                        GOT IT!
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAUSE MODAL -->
+
+            <section id="pause-modal" class="modal hidden">
+
+                <div class="modal-content">
+
+                    <h2>GAME PAUSED</h2>
+
+                    <div class="modal-illustration">🐧</div>
+
+                    <p>Take a little break, Pingu!</p>
+
+                    <button id="resume-button"
+                            class="primary-button">
+                        ▶ RESUME
+                    </button>
+
+                    <button id="restart-button"
+                            class="secondary-button">
+                        ↻ RESTART
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- GAME OVER MODAL -->
+
+            <section id="gameover-modal" class="modal hidden">
+
+                <div class="modal-content">
+
+                    <h2>GAME OVER</h2>
+
+                    <div class="modal-illustration">🐧💔</div>
+
+                    <p>Oh no! Pingu needs another chance.</p>
+
+                    <p>Final score: <strong id="final-score">0</strong></p>
+
+                    <button id="retry-button"
+                            class="primary-button">
+                        TRY AGAIN
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- LEVEL COMPLETE MODAL -->
+
+            <section id="victory-modal" class="modal hidden">
+
+                <div class="modal-content">
+
+                    <h2>ADVENTURE COMPLETED!</h2>
+
+                    <div class="modal-illustration">🐧🏆</div>
+
+                    <p>Great job! Pingu is one step closer to home.</p>
+
+                    <p>Score: <strong id="victory-score">0</strong></p>
+
+                    <button id="next-level-button"
+                            class="primary-button">
+                        PLAY AGAIN ↻
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="app-footer">
+
+            <p>
+                Made with ❤️ for the KPS Challenge
+            </p>
+
+            <p>
+                PINGU'S HTML ADVENTURE © 2026
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,516 @@
+
+/* ===============================
+   GLOBAL SETTINGS
+================================ */
+
+:root {
+    --primary: #168bc4;
+    --primary-dark: #0873aa;
+    --secondary: #75d5ed;
+
+    --background: #eaf8ff;
+    --white: #ffffff;
+
+    --dark: #17334b;
+    --gray: #6d8798;
+
+    --success: #38b878;
+    --danger: #ed6574;
+
+    --radius: 18px;
+
+    --shadow:
+        0 12px 30px rgba(29, 91, 130, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: 'Nunito', sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dff5ff,
+            #f5fbff,
+            #e4f5ff
+        );
+
+    color: var(--dark);
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid #ffbd59;
+    outline-offset: 4px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ===============================
+   APPLICATION
+================================ */
+
+.app-container {
+    width: min(1100px, 94%);
+    margin: auto;
+    padding: 20px 0;
+}
+
+
+/* ===============================
+   HEADER
+================================ */
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 25px;
+
+    background: var(--white);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    margin-bottom: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 38px;
+}
+
+.logo h1 {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    font-size: 10px;
+    color: var(--gray);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.game-version {
+    background: #e7f7ff;
+    color: var(--primary);
+
+    padding: 7px 13px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.weather-icon {
+    font-size: 25px;
+}
+
+
+/* ===============================
+   MAIN CONTENT
+================================ */
+
+.main-content {
+    position: relative;
+}
+
+
+/* ===============================
+   WELCOME SCREEN
+================================ */
+
+.welcome-screen {
+    position: relative;
+
+    min-height: 540px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #a6e8fa,
+            #dff7ff 55%,
+            #bceafa
+        );
+
+    border-radius: 25px;
+
+    box-shadow: var(--shadow);
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    max-width: 620px;
+
+    padding: 40px 20px;
+}
+
+.pingu-avatar {
+    font-size: 100px;
+
+    animation: floating 2s ease-in-out infinite;
+}
+
+.welcome-label {
+    display: inline-block;
+
+    color: var(--primary-dark);
+
+    background: rgba(255, 255, 255, 0.7);
+
+    padding: 8px 17px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    margin: 15px 0;
+}
+
+.welcome-content h2 {
+    font-size: clamp(38px, 7vw, 65px);
+
+    font-weight: 900;
+
+    line-height: 1.1;
+
+    color: #153d58;
+}
+
+.welcome-content h2 span {
+    display: block;
+    color: var(--primary);
+}
+
+.welcome-description {
+    color: #496c81;
+
+    font-size: 15px;
+
+    max-width: 430px;
+
+    margin: 20px auto 30px;
+
+    line-height: 1.8;
+}
+
+
+/* ===============================
+   BUTTONS
+================================ */
+
+.welcome-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 14px 24px;
+
+    border-radius: 12px;
+
+    font-weight: 900;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    transition: 0.25s;
+}
+
+.primary-button {
+    background: var(--primary);
+    color: white;
+
+    box-shadow:
+        0 5px 0 var(--primary-dark);
+}
+
+.primary-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.primary-button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.secondary-button {
+    background: white;
+    color: var(--primary);
+
+    border: 2px solid #b5e5f5;
+}
+
+.secondary-button:hover {
+    background: #eafaff;
+    transform: translateY(-2px);
+}
+
+.welcome-footer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    margin-top: 40px;
+
+    font-size: 10px;
+    font-weight: 900;
+
+    color: #52869e;
+}
+
+
+/* ===============================
+   DECORATIONS
+================================ */
+
+.welcome-decoration {
+    position: absolute;
+
+    color: white;
+
+    opacity: 0.7;
+
+    font-size: 40px;
+}
+
+.decoration-one {
+    top: 15%;
+    left: 10%;
+}
+
+.decoration-two {
+    top: 30%;
+    right: 12%;
+}
+
+.decoration-three {
+    bottom: 15%;
+    right: 20%;
+}
+
+
+/* ===============================
+   MODALS
+================================ */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(11, 39, 59, 0.65);
+
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: relative;
+
+    width: min(420px, 100%);
+
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: modalAppear 0.3s ease;
+}
+
+.modal-content h2 {
+    color: var(--primary);
+    font-size: 25px;
+
+    font-weight: 900;
+
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    color: var(--gray);
+    margin: 12px 0;
+}
+
+.modal-illustration {
+    font-size: 65px;
+    margin: 20px 0;
+}
+
+.modal-content .primary-button,
+.modal-content .secondary-button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.close-modal {
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    width: 30px;
+    height: 30px;
+
+    background: #f0f7fa;
+
+    border-radius: 50%;
+
+    color: var(--dark);
+}
+
+
+/* ===============================
+   INSTRUCTIONS
+================================ */
+
+.instruction-row {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    text-align: left;
+
+    margin: 18px 0;
+}
+
+.instruction-row span {
+    min-width: 45px;
+
+    font-size: 25px;
+}
+
+.instruction-row p {
+    font-size: 13px;
+}
+
+.modal-ok {
+    margin-top: 15px;
+}
+
+
+/* ===============================
+   FOOTER
+================================ */
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 22px 5px;
+
+    color: var(--gray);
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ===============================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 600px) {
+
+    .app-container {
+        width: 96%;
+        padding-top: 10px;
+    }
+
+    .top-header {
+        padding: 12px;
+    }
+
+    .logo h1 {
+        font-size: 16px;
+    }
+
+    .game-version {
+        display: none;
+    }
+
+    .welcome-screen {
+        min-height: 500px;
+    }
+
+    .welcome-buttons {
+        flex-direction: column;
+    }
+
+    .welcome-buttons button {
+        width: 100%;
+    }
+
+    .welcome-footer {
+        gap: 10px;
+        font-size: 9px;
+    }
+
+    .app-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}

@@ -1,0 +1,65 @@
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes cloudMove {
+
+    from {
+        transform: translateX(-10px);
+    }
+
+    to {
+        transform: translateX(25px);
+    }
+}
+
+@keyframes modalAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes playerDamage {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes fishCollected {
+
+    to {
+        opacity: 0;
+        transform: translateY(-35px) scale(1.5);
+    }
+}
+
+@keyframes snowFall {
+
+    from {
+        transform: translateY(-20px);
+    }
+
+    to {
+        transform: translateY(450px);
+    }
+}

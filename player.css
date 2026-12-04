@@ -1,0 +1,443 @@
+
+/* ===============================
+   PLAYER
+================================ */
+
+.player {
+    position: absolute;
+
+    width: 42px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 38px;
+
+    z-index: 20;
+
+    user-select: none;
+
+    will-change: left, top;
+
+    filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.15));
+}
+
+.player.facing-left {
+    transform: scaleX(-1);
+}
+
+.player.jumping {
+    filter:
+        drop-shadow(0 5px 3px rgba(0, 0, 0, 0.15));
+}
+
+
+/* ===============================
+   PLATFORMS
+================================ */
+
+.platform {
+    position: absolute;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #f8ffff 0%,
+            #bcecff 35%,
+            #71b9d6 100%
+        );
+
+    border: 2px solid white;
+
+    border-radius: 8px 8px 3px 3px;
+
+    box-shadow:
+        0 5px 0 #559bb9;
+}
+
+
+/* ===============================
+   COLLECTIBLES
+================================ */
+
+.fish {
+    position: absolute;
+
+    font-size: 25px;
+
+    z-index: 10;
+
+    animation: floating 1.2s ease-in-out infinite;
+
+    cursor: default;
+}
+
+.key-object {
+    position: absolute;
+
+    font-size: 25px;
+
+    z-index: 10;
+
+    animation: floating 1.2s ease-in-out infinite;
+}
+
+
+/* ===============================
+   ENEMIES
+================================ */
+
+.enemy {
+    position: absolute;
+
+    font-size: 32px;
+
+    z-index: 15;
+}
+
+
+/* ===============================
+   HAZARDS
+================================ */
+
+.hazard {
+    position: absolute;
+
+    font-size: 30px;
+
+    z-index: 10;
+}
+
+
+/* ===============================
+   CHECKPOINT
+================================ */
+
+.checkpoint {
+    position: absolute;
+
+    font-size: 35px;
+
+    z-index: 10;
+}
+
+
+/* ===============================
+   EXIT
+================================ */
+
+.exit-door {
+    position: absolute;
+
+    font-size: 45px;
+
+    z-index: 10;
+}
+
+
+/* Player positioning */
+
+.player {
+    position: absolute;
+    left: 30px;
+    top: 315px;
+
+    width: 42px;
+    height: 55px;
+
+    line-height: 55px;
+
+    text-align: center;
+
+    transform-origin: center;
+}
+
+/* Platform appearance */
+
+.platform {
+    position: absolute;
+
+    background: linear-gradient(
+        to bottom,
+        #ffffff,
+        #a8e5f8
+    );
+
+    border: 2px solid #ffffff;
+
+    border-radius: 8px;
+
+    box-shadow: 0 5px 0 #6bb8d6;
+}
+
+
+
+/* Collectibles */
+
+.collectible {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 12;
+
+    font-size: 26px;
+
+    user-select: none;
+
+    animation: floating 1.2s ease-in-out infinite;
+}
+
+.collectible.collected {
+    animation: fishCollected 0.25s forwards;
+    pointer-events: none;
+}
+
+.collectible.key {
+    font-size: 29px;
+}
+
+
+
+.checkpoint {
+    position: absolute;
+    font-size: 32px;
+    z-index: 12;
+    user-select: none;
+}
+
+
+/* =================================
+   GAMEPLAY OBJECTS
+================================= */
+
+/* Enemies */
+
+.enemy {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+
+    z-index: 15;
+
+    user-select: none;
+}
+
+
+/* Hazards */
+
+.hazard {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 27px;
+
+    z-index: 10;
+}
+
+
+/* Checkpoints */
+
+.checkpoint {
+    position: absolute;
+
+    font-size: 32px;
+
+    z-index: 12;
+}
+
+
+/* Doors */
+
+.exit-door {
+    position: absolute;
+
+    width: 45px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 40px;
+
+    z-index: 12;
+
+    transition: transform 0.2s;
+}
+
+.exit-door.unlocked {
+    filter: drop-shadow(0 0 8px gold);
+}
+
+
+/* Collectibles */
+
+.collectible {
+    position: absolute;
+
+    z-index: 12;
+
+    font-size: 26px;
+
+    animation: floating 1.2s ease-in-out infinite;
+}
+
+.collectible.collected {
+    animation: fishCollected 0.25s forwards;
+    pointer-events: none;
+}
+
+
+/* Puzzle marker */
+.puzzle-object {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 5;
+    animation: puzzleFloat 1.5s ease-in-out infinite;
+}
+
+@keyframes puzzleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Puzzle overlay */
+.puzzle-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.puzzle-panel {
+    width: 100%;
+    max-width: 480px;
+    padding: 25px;
+    border: 3px solid #8bd8f5;
+    border-radius: 18px;
+    background: #f0faff;
+    color: #17324d;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+.puzzle-panel h2 {
+    margin-top: 0;
+    color: #087cae;
+}
+
+.puzzle-panel p {
+    line-height: 1.5;
+}
+
+.puzzle-options,
+.puzzle-list {
+    padding: 0;
+    list-style: none;
+}
+
+.puzzle-options li,
+.puzzle-list li {
+    margin: 10px 0;
+}
+
+.puzzle-options button,
+.puzzle-close,
+.puzzle-form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #168dc0;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.puzzle-options button:hover,
+.puzzle-close:hover,
+.puzzle-form button:hover {
+    background: #08658e;
+    transform: translateY(-2px);
+}
+
+.puzzle-list li {
+    padding: 12px;
+    border: 2px solid #b8dce9;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.puzzle-list li:hover,
+.puzzle-list li:focus {
+    border-color: #168dc0;
+    background: #dff5ff;
+    outline: none;
+}
+
+.puzzle-form {
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+}
+
+.puzzle-form input {
+    padding: 12px;
+    border: 2px solid #b8dce9;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.puzzle-feedback {
+    min-height: 24px;
+    font-weight: bold;
+}
+
+.puzzle-feedback.correct {
+    color: #16843c;
+}
+
+.puzzle-feedback.incorrect {
+    color: #d22c2c;
+}
+
+.puzzle-close {
+    margin-top: 15px;
+    background: #536b7c;
+}
+
+.puzzle-solved {
+    animation: none;
+    opacity: 0.7;
+}
